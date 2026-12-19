@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার পারসোনাল ওয়েবসাইট</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for Bangla -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#ec4899',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 glass-card shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent flex items-center gap-2">
+                    <i class="fa-solid fa-user-astronaut text-indigo-600 dark:text-indigo-400"></i>
+                    <span id="nav-brand">আমার প্রোফাইল</span>
+                </a>
+                
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <a href="#about" class="hidden md:inline-block hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition">পরিচিতি</a>
+                    <a href="#contact" class="hidden md:inline-block hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition">যোগাযোগ</a>
+                    
+                    <!-- Edit Profile Button -->
+                    <button onclick="openEditModal()" class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-sm font-medium shadow-md transition active:scale-95">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>তথ্য এডিট</span>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-yellow-300 hover:opacity-80 transition" aria-label="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:inline"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+        <!-- Hero Section -->
+        <section class="relative bg-white dark:bg-slate-800 rounded-3xl shadow-xl overflow-hidden border border-slate-100 dark:border-slate-700">
+            <!-- Decorative Banner / Cover Photo -->
+            <div class="relative h-32 sm:h-48 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 group">
+                <img id="display-cover" src="" alt="Cover Photo" onerror="this.style.display='none'" class="hidden w-full h-full object-cover">
+                <button onclick="openEditModal()" title="কভার ফটো পরিবর্তন করুন" class="absolute top-3 right-3 bg-slate-900/65 hover:bg-indigo-600 text-white px-3 py-1.5 rounded-full shadow transition text-xs flex items-center gap-1.5 backdrop-blur-sm">
+                    <i class="fa-solid fa-image"></i>
+                    <span>কভার ফটো</span>
+                </button>
+            </div>
+            
+            <div class="px-6 sm:px-10 pb-10">
+                <div class="relative flex flex-col sm:flex-row items-center sm:items-end -mt-16 sm:-mt-20 gap-6">
+                    <!-- Profile Image -->
+                    <div class="relative group">
+                        <img id="display-image" src="https://placehold.co/300x300/4f46e5/ffffff?text=Your+Photo" alt="Profile Photo" onerror="this.src='https://placehold.co/300x300/4f46e5/ffffff?text=Photo'" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white dark:border-slate-800 shadow-lg bg-slate-200">
+                        <button onclick="openEditModal()" title="ছবি পরিবর্তন করুন" class="absolute bottom-2 right-2 bg-slate-900/75 hover:bg-indigo-600 text-white p-2 rounded-full shadow transition text-xs">
+                            <i class="fa-solid fa-camera"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Name & Title -->
+                    <div class="text-center sm:text-left flex-grow pb-2">
+                        <h1 id="display-name" class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">আপনার নাম</h1>
+                        <p id="display-title" class="text-lg sm:text-xl text-indigo-600 dark:text-indigo-400 font-medium mt-1">ওয়েব ডেভেলপার ও ডিজাইনার</p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+                            <i class="fa-solid fa-location-dot text-pink-500"></i>
+                            <span id="display-location">কক্সবাজার, বাংলাদেশ</span>
+                        </p>
+                    </div>
+
+                    <!-- Quick Action -->
+                    <div class="flex gap-3 pb-2">
+                        <a href="#contact" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-phone"></i> যোগাযোগ করুন
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Short Bio -->
+                <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-700">
+                    <p id="display-bio" class="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg max-w-3xl">
+                        হ্যালো! আমি একজন সৃজনশীল এবং পরিশ্রমী পেশাদার। প্রযুক্তি, ডিজাইন এবং নতুন কিছু শেখার প্রতি আমার গভীর আগ্রহ রয়েছে। এই ওয়েবসাইটে আপনি আমার ব্যক্তিগত তথ্য, কাজের দক্ষতা এবং যোগাযোগের সকল মাধ্যম খুঁজে পাবেন।
+                    </p>
+                </div>
+
+                <!-- Social Media Quick Icons -->
+                <div id="social-links-container" class="mt-6 flex flex-wrap gap-3">
+                    <!-- Dynamic Social Links rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Grid: Personal Info & Contact Numbers -->
+        <div id="about" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Personal Information Card -->
+            <section class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-100 dark:border-slate-700">
+                <div class="flex items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold">ব্যক্তিগত তথ্য</h2>
+                    </div>
+                    <button onclick="openEditModal()" class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-pen-to-square"></i> এডিট
+                    </button>
+                </div>
+                
+                <div id="personal-info-list" class="space-y-4">
+                    <!-- Rendered via JS -->
+                </div>
+            </section>
+
+            <!-- Phone Numbers & Direct Contact Card -->
+            <section id="contact" class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-100 dark:border-slate-700">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold">ফোন নাম্বার ও যোগাযোগ</h2>
+                </div>
+                
+                <div id="phone-numbers-list" class="space-y-4">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Email Display -->
+                <div class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-700/50 flex items-center justify-between gap-3 border border-slate-100 dark:border-slate-600">
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <div class="w-10 h-10 shrink-0 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-xs text-slate-500 dark:text-slate-400">ইমেইল ঠিকানা</p>
+                            <p id="display-email" class="font-semibold truncate">yourname@example.com</p>
+                        </div>
+                    </div>
+                    <button onclick="copyText(document.getElementById('display-email').innerText, 'ইমেইল কপি হয়েছে!')" class="p-2 text-slate-500 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition" title="কপি করুন">
+                        <i class="fa-regular fa-copy text-lg"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Favorites Section -->
+        <section id="favorites" class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-100 dark:border-slate-700">
+            <div class="flex items-center justify-between flex-wrap gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold">পছন্দের জিনিস</h2>
+                </div>
+                <button onclick="openEditModal()" class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline font-medium flex items-center gap-1">
+                    <i class="fa-solid fa-pen-to-square"></i> এডিট
+                </button>
+            </div>
+            
+            <div id="favorites-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Favorites rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Travel / Favorite Locations Section -->
+        <section id="locations" class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-100 dark:border-slate-700">
+            <div class="flex items-center justify-between flex-wrap gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold">ভ্রমণের স্থান</h2>
+                </div>
+                <button onclick="openEditModal()" class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline font-medium flex items-center gap-1">
+                    <i class="fa-solid fa-pen-to-square"></i> এডিট
+                </button>
+            </div>
+            
+            <div id="locations-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Locations rendered by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-500 dark:text-slate-400 text-sm">
+            <p>© <span id="current-year"></span> <span id="footer-name" class="font-semibold text-slate-700 dark:text-slate-200">আপনার নাম</span> — সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-sm font-medium pointer-events-none">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">কপি করা হয়েছে!</span>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-700">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-700">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-user-pen text-indigo-600"></i> আপনার তথ্য আপডেট করুন
+                </h3>
+                <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Body (Scrollable Form) -->
+            <form id="edit-form" class="p-6 overflow-y-auto space-y-5 flex-grow">
+                <p class="text-xs bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 p-3 rounded-xl">
+                    💡 এখানে আপনি যেকোনো তথ্য বা ছবি পরিবর্তন করে সেভ করলে তা আপনার এই ব্রাউজারে সেভ হয়ে থাকবে।
+                </p>
+
+                <!-- Basic Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">আপনার নাম</label>
+                        <input type="text" id="input-name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">পেশা / পদবি</label>
+                        <input type="text" id="input-title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">বর্তমান ঠিকানা</label>
+                        <input type="text" id="input-location" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">ইমেইল</label>
+                        <input type="email" id="input-email" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Photo Upload or URL -->
+                <div>
+                    <label class="block text-sm font-medium mb-1">নিজের ছবি আপলোড করুন (অথবা লিংক দিন)</label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="file" id="input-image-file" accept="image/*" class="text-sm file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-900/50 dark:file:text-indigo-300">
+                    </div>
+                    <input type="text" id="input-image-url" placeholder="অথবা ছবির সরাসরি লিংক (URL) এখানে পেস্ট করুন" class="mt-2 w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+
+                <!-- Cover Photo Upload or URL -->
+                <div class="border-t border-slate-100 dark:border-slate-700 pt-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-sm font-medium">কভার ফটো আপলোড করুন (অথবা লিংক দিন)</label>
+                        <button type="button" onclick="clearCoverPhoto()" class="text-xs text-rose-600 hover:underline">কভার মুছুন</button>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="file" id="input-cover-file" accept="image/*" class="text-sm file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100 dark:file:bg-pink-900/50 dark:file:text-pink-300">
+                    </div>
+                    <input type="text" id="input-cover-url" placeholder="অথবা কভার ছবির সরাসরি লিংক (URL) এখানে পেস্ট করুন" class="mt-2 w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+
+                <!-- Bio -->
+                <div>
+                    <label class="block text-sm font-medium mb-1">সংক্ষিপ্ত পরিচিতি (Bio)</label>
+                    <textarea id="input-bio" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                </div>
+
+                <!-- Personal Information Fields -->
+                <div class="border-t border-slate-100 dark:border-slate-700 pt-4">
+                    <h4 class="font-semibold mb-3">ব্যক্তিগত তথ্য</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">পিতার নাম</label>
+                            <input type="text" id="input-info-father" placeholder="পিতার নাম লিখুন" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">জন্ম তারিখ</label>
+                            <input type="text" id="input-info-dob" placeholder="যেমন: ০১ জানুয়ারি ২০০০" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">রক্তের গ্রুপ</label>
+                            <input type="text" id="input-info-blood" placeholder="যেমন: B+ (পজিটিভ)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">শিক্ষাগত যোগ্যতা</label>
+                            <input type="text" id="input-info-edu" placeholder="যেমন: স্নাতক / এইচএসসি" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">জাতীয়তা</label>
+                            <input type="text" id="input-info-nationality" placeholder="যেমন: বাংলাদেশী" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">বৈবাহিক অবস্থা</label>
+                            <input type="text" id="input-info-marital" placeholder="যেমন: বিবাহিত / অবিবাহিত" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">বিবাহের তারিখ</label>
+                            <input type="text" id="input-info-marriage-date" placeholder="যেমন: ০১ জানুয়ারি ২০২০" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">স্ত্রীর নাম</label>
+                            <input type="text" id="input-info-daughter" placeholder="স্ত্রীর নাম লিখুন" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone Numbers -->
+                <div class="border-t border-slate-100 dark:border-slate-700 pt-4">
+                    <h4 class="font-semibold mb-3">ফোন নাম্বারসমূহ</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="input-phone-1" placeholder="প্রাথমিক নাম্বার (যেমন: 017...)" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        <input type="text" id="input-phone-2" placeholder="দ্বিতীয় নাম্বার (ঐচ্ছিক)" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        <input type="text" id="input-whatsapp" placeholder="হোয়াটসঅ্যাপ নাম্বার (যেমন: 88017...)" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                <div class="border-t border-slate-100 dark:border-slate-700 pt-4">
+                    <h4 class="font-semibold mb-3">সোশ্যাল মিডিয়া লিংক</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="url" id="input-fb" placeholder="Facebook URL" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        <input type="url" id="input-ig" placeholder="Instagram URL" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        <input type="url" id="input-li" placeholder="LinkedIn URL" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        <input type="url" id="input-yt" placeholder="YouTube URL" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        <input type="url" id="input-gh" placeholder="GitHub URL" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                        <input type="url" id="input-tg" placeholder="Telegram URL" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm outline-none">
+                    </div>
+                </div>
+
+                <!-- Favorites -->
+                <div class="border-t border-slate-100 dark:border-slate-700 pt-4">
+                    <h4 class="font-semibold mb-1">পছন্দের জিনিসসমূহ</h4>
+                    <p class="text-xs text-slate-500 mb-2">প্রতি লাইনে একটি করে লিখুন এই ফরম্যাটে: <b>ক্যাটাগরি: পছন্দের নাম</b> (যেমন: পছন্দের খাবার: বিরিয়ানি)</p>
+                    <textarea id="input-favorites" rows="4" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                </div>
+
+                <!-- Travel / Favorite Locations -->
+                <div class="border-t border-slate-100 dark:border-slate-700 pt-4">
+                    <h4 class="font-semibold mb-1">ভ্রমণের স্থান</h4>
+                    <p class="text-xs text-slate-500 mb-2">প্রতি লাইনে একটি করে লিখুন এই ফরম্যাটে: <b>জায়গার নাম: বিবরণ</b> (যেমন: কক্সবাজার: সমুদ্র সৈকত)</p>
+                    <textarea id="input-locations" rows="4" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                </div>
+            </form>
+
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center gap-3">
+                <button type="button" onclick="resetDefaultData()" class="text-sm text-rose-600 hover:underline">রিসেট করুন</button>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeEditModal()" class="px-5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition">বাতিল</button>
+                    <button type="button" onclick="saveProfileData()" class="px-6 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium shadow-md transition">সেভ করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ডিফল্ট ডেটা (আপনি কোডে সরাসরি এখান থেকেও পরিবর্তন করতে পারেন)
+        const defaultData = {
+            name: "জাহিদ মাহমুদ",
+            title: "সেনা সদস্য",
+            location: "বেলকুচি, সিরাজগঞ্জ, বাংলাদেশ",
+            email: "mdjahidulhasan914@gmail.com",
+            image: "https://placehold.co/300x300/4f46e5/ffffff?text=Zahid+Mahmud",
+            coverImage: "",
+            bio: "হ্যালো! আমি জাহিদ মাহমুদ, একজন গর্বিত সেনা সদস্য। দেশসেবা, শৃঙ্খলা এবং নতুন কিছু শেখার প্রতি আমার গভীর আগ্রহ রয়েছে। এই ওয়েবসাইটে আপনি আমার ব্যক্তিগত তথ্য এবং যোগাযোগের সকল মাধ্যম খুঁজে পাবেন।",
+            personalInfo: [
+                { label: "পিতার নাম", value: "মৃতঃ ফুলজার মন্ডল", icon: "fa-user" },
+                { label: "জন্ম তারিখ", value: "১২ এপ্রিল ২০০২", icon: "fa-cake-candles" },
+                { label: "রক্তের গ্রুপ", value: "ও- (নেগেটিভ)", icon: "fa-droplet" },
+                { label: "শিক্ষাগত যোগ্যতা", value: "এইচএসসি / অনার্স", icon: "fa-graduation-cap" },
+                { label: "জাতীয়তা", value: "বাংলাদেশী", icon: "fa-flag" },
+                { label: "বৈবাহিক অবস্থা", value: "বিবাহিত", icon: "fa-heart" },
+                { label: "বিবাহের তারিখ", value: "১০ অক্টোবর ২০২৫", icon: "fa-calendar-heart" },
+                { label: "স্ত্রীর নাম", value: "সাদিয়া মাহমুদ", icon: "fa-ring" }
+            ],
+            phones: [
+                { label: "প্রাথমিক (কল)", number: "01719362393", type: "tel" },
+                { label: "দ্বিতীয় নাম্বার", number: "", type: "tel" },
+                { label: "হোয়াটসঅ্যাপ", number: "8801719362393", type: "whatsapp" }
+            ],
+            socials: {
+                facebook: "https://www.facebook.com/share/1CJkfmzUyN/",
+                instagram: "https://www.instagram.com/zahid_mahmud914",
+                linkedin: "",
+                youtube: "https://youtube.com/@zahid_mahmud914?si=P0pv2BU9yGf3YyEZ",
+                github: "",
+                telegram: ""
+            },
+            favorites: [
+                { label: "পছন্দের খাবার", value: "বিরিয়ানি, চা", icon: "fa-utensils" },
+                { label: "পছন্দের রঙ", value: "নীল ও কালো", icon: "fa-palette" },
+                { label: "পছন্দের শখ", value: "ভ্রমণ ও ফটোগ্রাফি", icon: "fa-camera-retro" },
+                { label: "পছন্দের খেলা", value: "ক্রিকেট ও ফুটবল", icon: "fa-futbol" },
+                { label: "পছন্দের জায়গা", value: "কক্সবাজার সমুদ্র সৈকত", icon: "fa-map-location-dot" },
+                { label: "পছন্দের বই/মুভি", value: "ইসলামিক ও মোটিভেশনাল", icon: "fa-book-open" }
+            ],
+            locations: [
+                { name: "কক্সবাজার", note: "বিশ্বের দীর্ঘতম সমুদ্র সৈকত", icon: "fa-umbrella-beach" },
+                { name: "সেন্টমার্টিন", note: "প্রবাল দ্বীপ ও নীল জলরাশি", icon: "fa-water" },
+                { name: "বান্দরবান", note: "পাহাড় ও মেঘের রাজ্য", icon: "fa-mountain-sun" },
+                { name: "সাজেক ভ্যালি", note: "মেঘের উপত্যকা", icon: "fa-cloud-sun" }
+            ]
+        };
+
+        let profileData = loadData();
+
+        // লোকাল স্টোরেজ থেকে ডেটা লোড
+        function loadData() {
+            const saved = localStorage.getItem('my_personal_profile_v1');
+            if (saved) {
+                try {
+                    return JSON.parse(saved);
+                } catch (e) {
+                    return defaultData;
+                }
+            }
+            return JSON.parse(JSON.stringify(defaultData));
+        }
+
+        // UI-তে ডেটা রেন্ডার করা
+        function renderProfile() {
+            document.getElementById('nav-brand').innerText = profileData.name;
+            document.getElementById('display-name').innerText = profileData.name;
+            document.getElementById('footer-name').innerText = profileData.name;
+            document.getElementById('display-title').innerText = profileData.title;
+            document.getElementById('display-location').innerText = profileData.location;
+            document.getElementById('display-bio').innerText = profileData.bio;
+            document.getElementById('display-email').innerText = profileData.email;
+            document.getElementById('display-image').src = profileData.image;
+
+            const coverEl = document.getElementById('display-cover');
+            if (profileData.coverImage && profileData.coverImage.trim() !== '') {
+                coverEl.src = profileData.coverImage;
+                coverEl.style.display = 'block';
+                coverEl.classList.remove('hidden');
+            } else {
+                coverEl.src = '';
+                coverEl.classList.add('hidden');
+            }
+
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+
+            // Personal Info
+            const infoList = document.getElementById('personal-info-list');
+            infoList.innerHTML = profileData.personalInfo.map(item => `
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-700/50 border border-slate-100 dark:border-slate-600">
+                    <div class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 shadow-sm text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${item.icon}"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${item.label}</p>
+                        <p class="font-semibold text-slate-800 dark:text-slate-100">${item.value}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Phone Numbers
+            const phoneList = document.getElementById('phone-numbers-list');
+            phoneList.innerHTML = profileData.phones.filter(p => p.number.trim() !== '').map(phone => {
+                const isWa = phone.type === 'whatsapp';
+                const href = isWa ? `https://wa.me/${phone.number.replace(/[^0-9]/g, '')}` : `tel:${phone.number}`;
+                const icon = isWa ? 'fa-brands fa-whatsapp text-emerald-500 text-xl' : 'fa-solid fa-phone text-indigo-500';
+                const bg = isWa ? 'bg-emerald-50 dark:bg-emerald-900/30' : 'bg-indigo-50 dark:bg-indigo-900/30';
+                
+                return `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-700/50 flex items-center justify-between gap-3 border border-slate-100 dark:border-slate-600">
+                    <a href="${href}" target="${isWa ? '_blank' : '_self'}" class="flex items-center gap-3 flex-grow group">
+                        <div class="w-10 h-10 shrink-0 rounded-full ${bg} flex items-center justify-center">
+                            <i class="${icon}"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">${phone.label}</p>
+                            <p class="font-semibold group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${phone.number}</p>
+                        </div>
+                    </a>
+                    <button onclick="copyText('${phone.number}', 'নাম্বার কপি হয়েছে!')" class="p-2 text-slate-500 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 transition" title="কপি করুন">
+                        <i class="fa-regular fa-copy text-lg"></i>
+                    </button>
+                </div>`;
+            }).join('');
+
+            // Social Links
+            const socialMeta = [
+                { key: 'facebook', name: 'Facebook', icon: 'fa-brands fa-facebook-f', color: 'bg-blue-600 hover:bg-blue-700' },
+                { key: 'instagram', name: 'Instagram', icon: 'fa-brands fa-instagram', color: 'bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 hover:opacity-90' },
+                { key: 'linkedin', name: 'LinkedIn', icon: 'fa-brands fa-linkedin-in', color: 'bg-sky-700 hover:bg-sky-800' },
+                { key: 'youtube', name: 'YouTube', icon: 'fa-brands fa-youtube', color: 'bg-red-600 hover:bg-red-700' },
+                { key: 'github', name: 'GitHub', icon: 'fa-brands fa-github', color: 'bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600' },
+                { key: 'telegram', name: 'Telegram', icon: 'fa-brands fa-telegram', color: 'bg-sky-500 hover:bg-sky-600' }
+            ];
+
+            const socialContainer = document.getElementById('social-links-container');
+            socialContainer.innerHTML = socialMeta
+                .filter(s => profileData.socials[s.key] && profileData.socials[s.key].trim() !== '')
+                .map(s => `
+                    <a href="${profileData.socials[s.key]}" target="_blank" rel="noopener noreferrer" 
+                       class="${s.color} text-white px-4 py-2 rounded-xl text-sm font-medium shadow-sm flex items-center gap-2 transition transform hover:-translate-y-0.5">
+                        <i class="${s.icon}"></i>
+                        <span>${s.name}</span>
+                    </a>
+                `).join('');
+
+            // Favorites
+            const favsContainer = document.getElementById('favorites-container');
+            const favsData = profileData.favorites || defaultData.favorites;
+            const favColors = ['text-amber-500', 'text-pink-500', 'text-indigo-500', 'text-emerald-500', 'text-sky-500', 'text-purple-500'];
+            favsContainer.innerHTML = favsData.map((fav, idx) => `
+                <div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-700/50 border border-slate-100 dark:border-slate-600">
+                    <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 shadow-sm ${favColors[idx % favColors.length]} flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${fav.icon || 'fa-star'}"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${fav.label}</p>
+                        <p class="font-semibold text-slate-800 dark:text-slate-100">${fav.value}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Locations
+            const locationsContainer = document.getElementById('locations-container');
+            const locationsData = profileData.locations || defaultData.locations;
+            const locColors = ['text-sky-500', 'text-emerald-500', 'text-indigo-500', 'text-rose-500', 'text-amber-500'];
+            locationsContainer.innerHTML = locationsData.map((loc, idx) => `
+                <div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-700/50 border border-slate-100 dark:border-slate-600">
+                    <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 shadow-sm ${locColors[idx % locColors.length]} flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${loc.icon || 'fa-location-dot'}"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-800 dark:text-slate-100">${loc.name}</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${loc.note}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // কপি ফাংশন (iFrame-compatible)
+        function copyText(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(message);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Modal Controls
+        function openEditModal() {
+            document.getElementById('input-name').value = profileData.name;
+            document.getElementById('input-title').value = profileData.title;
+            document.getElementById('input-location').value = profileData.location;
+            document.getElementById('input-email').value = profileData.email;
+            document.getElementById('input-image-url').value = profileData.image.startsWith('data:') ? '' : profileData.image;
+            const currentCover = profileData.coverImage || '';
+            document.getElementById('input-cover-url').value = currentCover.startsWith('data:') ? '' : currentCover;
+            document.getElementById('input-cover-file').value = '';
+            document.getElementById('input-bio').value = profileData.bio;
+
+            // Load Personal Info into Form
+            document.getElementById('input-info-father').value = profileData.personalInfo[0]?.value || '';
+            document.getElementById('input-info-dob').value = profileData.personalInfo[1]?.value || '';
+            document.getElementById('input-info-blood').value = profileData.personalInfo[2]?.value || '';
+            document.getElementById('input-info-edu').value = profileData.personalInfo[3]?.value || '';
+            document.getElementById('input-info-nationality').value = profileData.personalInfo[4]?.value || '';
+            document.getElementById('input-info-marital').value = profileData.personalInfo[5]?.value || '';
+            document.getElementById('input-info-marriage-date').value = profileData.personalInfo[6]?.value || '';
+            document.getElementById('input-info-daughter').value = profileData.personalInfo[7]?.value || '';
+
+            document.getElementById('input-phone-1').value = profileData.phones[0]?.number || '';
+            document.getElementById('input-phone-2').value = profileData.phones[1]?.number || '';
+            document.getElementById('input-whatsapp').value = profileData.phones[2]?.number || '';
+
+            document.getElementById('input-fb').value = profileData.socials.facebook || '';
+            document.getElementById('input-ig').value = profileData.socials.instagram || '';
+            document.getElementById('input-li').value = profileData.socials.linkedin || '';
+            document.getElementById('input-yt').value = profileData.socials.youtube || '';
+            document.getElementById('input-gh').value = profileData.socials.github || '';
+            document.getElementById('input-tg').value = profileData.socials.telegram || '';
+
+            const favsData = profileData.favorites || defaultData.favorites;
+            document.getElementById('input-favorites').value = favsData.map(f => `${f.label}: ${f.value}`).join('\n');
+            const locationsData = profileData.locations || defaultData.locations;
+            document.getElementById('input-locations').value = locationsData.map(l => `${l.name}: ${l.note}`).join('\n');
+
+            document.getElementById('edit-modal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.add('hidden');
+        }
+
+        function clearCoverPhoto() {
+            document.getElementById('input-cover-file').value = '';
+            document.getElementById('input-cover-url').value = '';
+            profileData.coverImage = '';
+            const coverEl = document.getElementById('display-cover');
+            coverEl.src = '';
+            coverEl.classList.add('hidden');
+            showToast('কভার ফটো মুছে ফেলা হয়েছে (সেভ করুন)');
+        }
+
+        // Save Form Data
+        function saveProfileData() {
+            profileData.name = document.getElementById('input-name').value.trim() || defaultData.name;
+            profileData.title = document.getElementById('input-title').value.trim();
+            profileData.location = document.getElementById('input-location').value.trim();
+            profileData.email = document.getElementById('input-email').value.trim();
+            profileData.bio = document.getElementById('input-bio').value.trim();
+
+            // Save Personal Info from Form
+            profileData.personalInfo = [
+                { label: "পিতার নাম", value: document.getElementById('input-info-father').value.trim() || "এখানে লিখুন", icon: "fa-user" },
+                { label: "জন্ম তারিখ", value: document.getElementById('input-info-dob').value.trim() || "এখানে লিখুন", icon: "fa-cake-candles" },
+                { label: "রক্তের গ্রুপ", value: document.getElementById('input-info-blood').value.trim() || "এখানে লিখুন", icon: "fa-droplet" },
+                { label: "শিক্ষাগত যোগ্যতা", value: document.getElementById('input-info-edu').value.trim() || "এখানে লিখুন", icon: "fa-graduation-cap" },
+                { label: "জাতীয়তা", value: document.getElementById('input-info-nationality').value.trim() || "বাংলাদেশী", icon: "fa-flag" },
+                { label: "বৈবাহিক অবস্থা", value: document.getElementById('input-info-marital').value.trim() || "এখানে লিখুন", icon: "fa-heart" },
+                { label: "বিবাহের তারিখ", value: document.getElementById('input-info-marriage-date').value.trim() || "এখানে লিখুন", icon: "fa-calendar-heart" },
+                { label: "স্ত্রীর নাম", value: document.getElementById('input-info-daughter').value.trim() || "এখানে লিখুন", icon: "fa-ring" }
+            ];
+
+            const imageUrlInput = document.getElementById('input-image-url').value.trim();
+            const imageFileInput = document.getElementById('input-image-file').files[0];
+            const coverUrlInput = document.getElementById('input-cover-url').value.trim();
+            const coverFileInput = document.getElementById('input-cover-file').files[0];
+
+            profileData.phones = [
+                { label: "প্রাথমিক (কল)", number: document.getElementById('input-phone-1').value.trim(), type: "tel" },
+                { label: "দ্বিতীয় নাম্বার", number: document.getElementById('input-phone-2').value.trim(), type: "tel" },
+                { label: "হোয়াটসঅ্যাপ", number: document.getElementById('input-whatsapp').value.trim(), type: "whatsapp" }
+            ];
+
+            profileData.socials = {
+                facebook: document.getElementById('input-fb').value.trim(),
+                instagram: document.getElementById('input-ig').value.trim(),
+                linkedin: document.getElementById('input-li').value.trim(),
+                youtube: document.getElementById('input-yt').value.trim(),
+                github: document.getElementById('input-gh').value.trim(),
+                telegram: document.getElementById('input-tg').value.trim()
+            };
+
+            const favsRaw = document.getElementById('input-favorites').value.split('\n');
+            const parsedFavs = [];
+            favsRaw.forEach(line => {
+                if (line.trim() !== '') {
+                    const parts = line.split(':');
+                    const label = parts[0].trim();
+                    const value = parts.slice(1).join(':').trim() || "এখানে লিখুন";
+                    const existing = (profileData.favorites || defaultData.favorites).find(f => f.label === label);
+                    parsedFavs.push({ label, value, icon: existing ? existing.icon : "fa-star" });
+                }
+            });
+            if (parsedFavs.length > 0) profileData.favorites = parsedFavs;
+
+            const locsRaw = document.getElementById('input-locations').value.split('\n');
+            const parsedLocs = [];
+            locsRaw.forEach(line => {
+                if (line.trim() !== '') {
+                    const parts = line.split(':');
+                    const name = parts[0].trim();
+                    const note = parts.slice(1).join(':').trim() || "পছন্দের জায়গা";
+                    const existing = (profileData.locations || defaultData.locations).find(l => l.name === name);
+                    parsedLocs.push({ name, note, icon: existing ? existing.icon : "fa-location-dot" });
+                }
+            });
+            if (parsedLocs.length > 0) profileData.locations = parsedLocs;
+
+            const finalizeSave = () => {
+                try {
+                    localStorage.setItem('my_personal_profile_v1', JSON.stringify(profileData));
+                } catch (e) {
+                    console.warn('Storage limit reached');
+                }
+                renderProfile();
+                closeEditModal();
+                showToast('তথ্য সফলভাবে আপডেট হয়েছে!');
+            };
+
+            const readFileAsDataUrl = (file, callback) => {
+                const reader = new FileReader();
+                reader.onload = (e) => callback(e.target.result);
+                reader.readAsDataURL(file);
+            };
+
+            const processCover = () => {
+                if (coverFileInput) {
+                    readFileAsDataUrl(coverFileInput, (dataUrl) => {
+                        profileData.coverImage = dataUrl;
+                        finalizeSave();
+                    });
+                } else {
+                    profileData.coverImage = coverUrlInput;
+                    finalizeSave();
+                }
+            };
+
+            if (imageFileInput) {
+                readFileAsDataUrl(imageFileInput, (dataUrl) => {
+                    profileData.image = dataUrl;
+                    processCover();
+                });
+            } else {
+                if (imageUrlInput) profileData.image = imageUrlInput;
+                processCover();
+            }
+        }
+
+        function resetDefaultData() {
+            localStorage.removeItem('my_personal_profile_v1');
+            profileData = JSON.parse(JSON.stringify(defaultData));
+            renderProfile();
+            closeEditModal();
+            showToast('ডিফল্ট তথ্য ফিরিয়ে আনা হয়েছে!');
+        }
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Initial Render
+        renderProfile();
+    </script>
+</body>
+</html>
